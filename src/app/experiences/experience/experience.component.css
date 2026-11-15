@@ -1,0 +1,117 @@
+.container {
+    width: 90%;
+    margin: 15px auto;
+    border: 2px solid var(--background-color);
+    padding: 20px;
+    transition: border-color 0.3s, color 0.3s;
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 10px;
+}
+
+.container:hover {
+    border-color: var(--secondary-color);
+    background-color: var(--secondary-color);
+}
+
+.top , .discription{
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    margin: auto;
+}
+
+.top-left {
+    width: 70%;
+    display: flex;
+    font-size: 24px;
+}
+
+.top, .top-left, .description {
+    color: var(--background-color);
+}
+
+.discription p{
+    text-align: justify;
+    
+}
+
+.company-logo {
+    width: 20px; /* Example width */
+    height: 20px; /* Example height */
+    margin-right: 10px;
+}
+
+.title {
+    margin: 0;
+}
+
+.top-right {
+    align-self: center;
+}
+
+b{
+    display: flex;
+    justify-content: center; /* Horizontal centering */
+    align-items: center; /* Vertical centering */
+    height: 100%; /* Adjust as necessary */
+}
+
+.top,.discription{
+    margin: 15px 25px;
+}
+
+
+.top-left img{
+    width: 70px;
+    height: 50px;
+    margin-right: 30px;
+}
+
+.discription p{
+    color: var(--background-color);
+    font-size: 14px;
+}
+
+@media screen and (max-width:1100px)  {
+    .container{
+        padding: 10px;
+    }
+    .top{
+        display: block;
+        padding: 0px;
+        margin: 15px 0;
+    }
+    .top-left {
+        width: 100%;
+        display: flex;
+        font-size: 20px;
+    }
+    b{
+        font-weight: 600;
+        font-size: 1rem;
+    }
+    .top-left b p{
+        text-align: left;
+        margin-left: 15px;
+    }
+    .title {
+        margin-top: 5px;
+        margin-left: 20px;
+    }
+    .top-left img{
+        width: 40px;
+        height: 30px;
+        margin-right: 0px;
+        margin-top: 10px;
+    }
+    .top-right {
+        align-self: self-start;
+        text-align: left;
+        margin-top: 10px;
+        margin-left: 10px;
+    }
+    .discription{
+        margin: 15px 0px;
+        margin-top: 30px;
+    }
+}

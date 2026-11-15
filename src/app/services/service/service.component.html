@@ -1,0 +1,8 @@
+<div class="skill"
+    (mouseover)="hover(true)"
+    (mouseout)="hover(false)"
+>
+    <div [ngClass]="{'hovered': ishover}" [innerHTML]="iconHtml" class="skill-icon"></div>
+    <p class="skill-name"><b>{{name}}</b></p>
+    <p class="skill-name description">{{description}}</p>
+</div>

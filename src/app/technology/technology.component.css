@@ -1,0 +1,12 @@
+.container{
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    padding: 5px;
+    fill: var(--primary-color);
+    cursor: pointer;
+}
+
+.container:hover{
+    background-color: var(--primary-color);
+    fill: var(--background-color);
+}

@@ -1,0 +1,36 @@
+<div id="particles-js" class="sup">
+    <div class="container">
+        <div  class="content-container" >
+            
+            <div class="txt-container ">
+                <p class="space f-s-20 animation" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease">Hello, my name is</p>
+                <p class="name space animation" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease" data-aos-delay="50"><span>Reda</span> AABBAR</p>
+                <p class="space f-s-20 animation wriring-animation" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease" data-aos-delay="100">I am a <b>software engineer</b></p>
+                <p class="space mrgt-20 description animation" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease" data-aos-delay="150">My name is Reda Aabbar, a software engineer from Morocco with expertise in web development, mobile app development, and DevOps. I create responsive web applications and cross-platform mobile apps, optimizing workflows for efficiency. I'm dedicated to delivering high-quality, scalable solutions.</p>
+                <div class="space button-container" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease" data-aos-delay="200">
+                    <button class="resume-button" (click)="downloadFile()">Download Resume</button>
+                    <button class="contact-button" (click)="contactMe()">Contact Me</button>
+                </div>
+                <div class="space icons-container animation" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease" data-aos-delay="250">
+                    <button class="marl-0 icon" (click)="goTo('https://github.com/Reda-AABBAR')"><img src="assets/github-icon.svg" alt=""></button>
+                    <button class=" icon" (click)="goTo('https://www.linkedin.com/in/reda-aabbar-48b536280/')"><img src="assets/linkedin.svg" alt=""></button>  
+                    <button class=" icon" (click)="goTo('mailto:redaaabbar9@gmail.com')"><img src="assets/email.svg" alt=""></button>
+                    <button class=" icon" (click)="goTo('https://wa.me/+212644639714')"><img src="assets/whatsapp.svg" alt=""></button>
+                </div>
+            </div>
+        </div>
+        <div class="image-container content-container animation" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease">
+            <div class="img-cont"></div>
+        </div>
+    </div>
+    
+    <div id="partcle-js">
+        <ng-particles
+    id="tsparticles"
+    [options]="particlesOptions"
+    [style]="myStyle" 
+    [particlesInit]="particlesInit"
+    (particlesLoaded)="particlesLoaded($event)">
+    </ng-particles>
+    </div>
+</div>

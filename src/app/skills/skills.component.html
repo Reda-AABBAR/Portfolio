@@ -1,0 +1,7 @@
+<div class="text-container">
+    <p>My <b>Skills</b></p>
+</div>
+<div class="skills-grid">
+    <app-skill *ngFor="let skill of skills" [name]="skill.name" [icon]="skill.icon">
+    </app-skill>
+</div>

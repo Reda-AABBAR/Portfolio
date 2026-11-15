@@ -1,0 +1,29 @@
+.container{
+    /* position: relative; */
+    height: 100%;
+    display: flex;
+    background-color: transparent;
+}
+button{
+    margin-left: 20px;
+    background-color: var(--secondary-color);
+}
+
+.pdfcontainer{
+    width: 90%;
+}
+@media screen  and (max-width: 768px) {
+    .pdfcontainer{
+        width: 100%;
+        min-width: 100%;
+    }
+    button{
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        transform: translate(-50%,-50%);
+    }
+    ngx-extended-pdf-viewer{
+        width: 100% !important;
+    }
+}

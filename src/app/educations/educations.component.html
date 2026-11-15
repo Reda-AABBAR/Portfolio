@@ -1,0 +1,8 @@
+<div class="container">
+    <p class="title">
+        My <b>Educations</b>
+    </p>
+    <div class="experiences">
+        <app-education *ngFor="let education of educations" [title]="education.title" [date]="education.date" [name]="education.name"></app-education>
+    </div>
+</div>

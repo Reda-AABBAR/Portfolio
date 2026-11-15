@@ -1,0 +1,24 @@
+<header>
+    <div class="container">
+        <div>
+            <p (click)="scrollTo('home')">Reda Aabbar</p>
+        </div>
+        <div class="liste-container">
+            <ul>
+                <li [ngClass]="{'currentPage': page=='home'}" (click)="scrollTo('home')">Home</li>
+                <li [ngClass]="{'currentPage': page=='skill'}" (click)="scrollTo('skill')">Skills</li>
+                <li [ngClass]="{'currentPage': page=='about'}" (click)="scrollTo('about')">About me</li>
+                <li [ngClass]="{'currentPage': page=='project'}" (click)="scrollTo('project')">Projects</li>
+                <li [ngClass]="{'currentPage': page=='contact'}" (click)="scrollTo('contact')">Contact me</li>
+            </ul>
+        </div>  
+        <div class="button-container">
+            <button (click)="hireMe()">
+                Hire me
+            </button>
+        </div>
+        <div class="menu-button">
+            <mat-icon (click)="toggle()">menu</mat-icon>
+        </div>
+    </div>
+</header>

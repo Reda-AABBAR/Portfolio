@@ -1,0 +1,103 @@
+<div *ngIf="width > 1100" class="conatiner .mt-50">
+    <mat-grid-list [cols]="'2'" >
+        <mat-grid-tile >
+            <div class="container-left" data-aos="fade-right" data-aos-duration="2000"
+            data-aos-easing="ease">
+                <h1>Let’s <span>talk</span> for Something special</h1>
+                <h6>I seek to push the limits of creativity to create high-engaging, user-friendly, and memorable interactive experiences.</h6>
+                <div class="emailPhone">
+                    <p>redaaabbar9&#64;gmail.com</p>
+                    <p>+2126 4463-9714</p>
+                </div>
+                <div class="space icons-container">
+                    <button class="marl-0 icon" (click)="goTo('https://github.com/Reda-AABBAR')"><span class="ri--github-fill"></span></button>
+                    <button class=" icon" (click)="goTo('https://www.linkedin.com/in/reda-aabbar-48b536280/')"><span class="mdi--linkedin"></span></button>  
+                    <button class=" icon" (click)="goTo('mailto:redaaabbar9@gmail.com')"><span class="mdi--email-outline"></span></button>
+                    <button class=" icon" (click)="goTo('https://wa.me/+212644639714')"><span class="mdi--whatsapp"></span></button>
+                </div>
+            </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+            <div class="container-right" data-aos="fade-left" data-aos-duration="2000"
+            data-aos-easing="ease">
+                <mat-card>
+                    <mat-card-content>
+                        <p>I’m interested in:</p>
+                        <button [ngClass]="{'interested': interested === 'Web dev'}" (click)="onInterested('Web dev')" class="btn ml-10" mat-button>Web dev</button>
+                        <button [ngClass]="{'interested': interested === 'Mobile app dev'}" (click)="onInterested('Mobile app dev')" class="btn" mat-button>Mobile app dev</button>
+                        <button [ngClass]="{'interested': interested === 'Devops'}" (click)="onInterested('Devops')" class="btn" mat-button>Devops</button>
+                        <button [ngClass]="{'interested': interested === 'Other'}" (click)="onInterested('Other')" class="btn" mat-button>Other</button>
+                    
+                    <form #message="ngForm" class="example-form" (ngSubmit)="onSendQuestion()">
+                        <mat-form-field appearance="outline" class="example-full-width">
+                          <mat-label>Your name</mat-label>
+                          <input [(ngModel)]="question.name" name="name" matInput placeholder="Ex. Reda AABBAR">
+                        </mat-form-field>
+                      
+                        <mat-form-field appearance="outline" class="example-full-width">
+                          <mat-label>Email</mat-label>
+                          <input [(ngModel)]="question.email" name="email" matInput type="email" placeholder="Ex. email@email.com">
+                        </mat-form-field>
+        
+                        <mat-form-field appearance="outline" class="example-full-width">
+                        <mat-label>Your message</mat-label>
+                        <textarea [(ngModel)]="question.message" name="message" matInput placeholder="Write your message..."></textarea>
+                        </mat-form-field>
+        
+                        <button class="btn btn-submit" mat-flat-button >Send message</button>
+                      </form>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </mat-grid-tile>
+      </mat-grid-list>
+    
+</div>
+
+<div *ngIf="width < 1100" class="conatiner">
+            <div class="container-left">
+                <h1>Let’s <span>talk</span> for Something special</h1>
+                <h6>I seek to push the limits of creativity to create high-engaging, user-friendly, and memorable interactive experiences.</h6>
+                <div class="emailPhone">
+                    <p>redaaabbar9&#64;gmail.com</p>
+                    <p>+2126 4463-9714</p>
+                </div>
+                <div class="space icons-container">
+                    <button class="marl-0 icon" (click)="goTo('https://github.com/Reda-AABBAR')"><span class="ri--github-fill"></span></button>
+                    <button class=" icon" (click)="goTo('https://www.linkedin.com/in/reda-aabbar-48b536280/')"><span class="mdi--linkedin"></span></button>  
+                    <button class=" icon" (click)="goTo('mailto:redaaabbar9@gmail.com')"><span class="mdi--email-outline"></span></button>
+                    <button class=" icon" (click)="goTo('https://wa.me/+212644639714')"><span class="mdi--whatsapp"></span></button>
+                </div>
+            </div>
+            <div class="container-right">
+                <mat-card>
+                    <mat-card-content>
+                        <p>I’m interested in:</p>
+                        <button [ngClass]="{'interested': interested === 'Web dev'}" (click)="onInterested('Web dev')" class="btn ml-10" mat-button>Web dev</button>
+                        <button [ngClass]="{'interested': interested === 'Mobile app dev'}" (click)="onInterested('Mobile app dev')" class="btn" mat-button>Mobile app dev</button>
+                        <button [ngClass]="{'interested': interested === 'Devops'}" (click)="onInterested('Devops')" class="btn" mat-button>Devops</button>
+                        <button [ngClass]="{'interested': interested === 'Other','ml-10': width <= 1100}" (click)="onInterested('Other')" class="btn" mat-button>Other</button>
+                    
+                    <form #message="ngForm" class="example-form" (ngSubmit)="onSendQuestion()">
+                        <mat-form-field appearance="outline" class="example-full-width">
+                          <mat-label>Your name</mat-label>
+                          <input [(ngModel)]="question.name" name="name" matInput placeholder="Ex. Reda AABBAR">
+                        </mat-form-field>
+                      
+                        <mat-form-field appearance="outline" class="example-full-width">
+                          <mat-label>Email</mat-label>
+                          <input [(ngModel)]="question.email" name="email" matInput type="email" placeholder="Ex. email@email.com">
+                        </mat-form-field>
+        
+                        <mat-form-field appearance="outline" class="example-full-width">
+                        <mat-label>Your message</mat-label>
+                        <textarea  [(ngModel)]="question.message" name="message" class="no-resize" matInput placeholder="Write your message..."></textarea>
+                        </mat-form-field>
+        
+                        <button class="btn btn-submit" mat-flat-button >Send message</button>
+                      </form>
+                    </mat-card-content>
+                </mat-card>
+            </div>    
+</div>
+

@@ -1,0 +1,16 @@
+
+
+<div class="container">
+    <div class="pdfcontainer">
+        <ngx-extended-pdf-viewer
+  src="../../assets/cv/Reda-AABBAR-CV.pdf"
+  [height]="'100%'"
+  
+  [showHandToolButton]="true" 
+  [textLayer]="true" 
+  [filenameForDownload]="'Reda-AABBAR-CV.pdf'"> <!-- optional - define the filename if the user downloads the PDF -->
+</ngx-extended-pdf-viewer>
+    </div>
+    <button mat-fab (click)="close()"><mat-icon>close</mat-icon></button>
+
+</div>

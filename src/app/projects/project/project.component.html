@@ -1,0 +1,17 @@
+<div class="project-card" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease">
+    <div [ngClass]="{'switch1': project.id % 2 == 0}" class="img  parent{{project.id}}">
+        <div class="video-icon" (click)="goToProject(project.id)">
+            <mat-icon>play_circle</mat-icon> <!-- or use FontAwesome or other -->
+        </div>
+        <img (click)="goToProject(project.id)" [src]="project.imageUrl" alt="{{ project.title }}" class="project-image item{{project.id}}" />
+    </div>
+    <div [ngClass]="{'switch2 w-60': project.id % 2 == 0,'fixer-4':project.id==4}" class="info fixer"
+    >
+        <h1><b>0{{ project.id }}</b></h1>
+        <h3>{{ project.title }}</h3>
+        <p class="primary description">{{ project.description }}</p>
+        <ul>
+        <li *ngFor="let feature of project.features"><app-technology [icon]="feature"></app-technology></li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,141 @@
+<div class="hide" *ngIf="screenWidth > 1100">
+  
+<app-header id="header"
+[home]="homeElement"
+[about]="aboutElement"
+[contact]="contactElement"
+[project]="projectElement"
+(scroll)="scrollTo($event)"
+style="position: fixed; width: 100%;top: 0;z-index: 3;"
+></app-header>
+<div class="content">
+<router-outlet>
+
+
+<div #home>
+  
+  <app-welcome-page (contact_Me)="scrollTo($event)"></app-welcome-page>
+</div>
+<!-- <div class="not-practicaler"> -->
+  <div #skill>
+  <app-skills></app-skills>
+
+  </div>
+  <div #experience>
+    <app-experiences></app-experiences>
+
+  </div>
+  <div #about>
+    <app-about-me (contact_me)="scrollTo($event)"></app-about-me>
+  </div>
+  <div #education>
+    <app-educations></app-educations>
+  </div>
+  <div #service>
+    <app-services></app-services>
+  </div>
+  <div #project>
+  <app-projects></app-projects>
+
+</div>
+<div #contact>
+  <app-contact-me></app-contact-me>
+
+</div>
+<app-footer></app-footer>
+
+<!-- </div> -->
+</router-outlet>
+</div>
+
+
+</div>
+
+
+
+
+<div class="mobile" *ngIf="screenWidth <= 1100">
+  <app-header id="header"
+  [home]="homeElement"
+  [about]="aboutElement"
+  [contact]="contactElement"
+  [project]="projectElement"
+  (scroll)="scrollTo($event)"
+  (toggleClicked)="drawer.toggle()"
+  style="position: fixed; width: 100%;top: 0;z-index: 3;"
+  ></app-header>
+  <mat-drawer-container>
+    <mat-drawer position="end" #drawer  (openedChange)="onDrawerToggle($event)" class="drawer">
+      <mat-list role="list">
+        <mat-list-item role="listitem">
+          <button (click)="drawer.close();scrollTo('home')" mat-flat-button>Home</button>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          <button (click)="drawer.close();scrollTo('skill')" mat-flat-button>Skills</button>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          <button (click)="drawer.close();scrollTo('about')" mat-flat-button>About me</button>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          
+          <button (click)="drawer.close();scrollTo('project')" mat-flat-button>Projects</button>
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          
+          <button (click)="drawer.close();scrollTo('contact')" mat-flat-button>Contact me</button>
+        </mat-list-item>
+        <mat-list-item class="hire-me" role="listitem">
+
+          <div class="button-container">
+            <button mat-flat-button (click)="drawer.close();hireMe()">
+                Hire me
+            </button>
+        </div>
+        </mat-list-item>
+        
+      </mat-list>
+    </mat-drawer>
+    <mat-drawer-content style="height: 100vh;width: 100%;">
+      <!-- content -->
+     
+      <div class="content">
+      <!-- <router-outlet> -->
+      
+      
+      <div #home>
+        
+        <app-welcome-page (contact_Me)="scrollTo($event)"></app-welcome-page>
+      </div>
+      <!-- <div class="not-practicaler"> -->
+        <div #skill>
+        <app-skills></app-skills>
+      
+        </div>
+        <div #experience>
+          <app-experiences></app-experiences>
+      
+        </div>
+        <div #about>
+          <app-about-me (contact_me)="scrollTo($event)"></app-about-me>
+        </div>
+        <div #education>
+          <app-educations></app-educations>
+        </div>
+        <div #service>
+          <app-services></app-services>
+        </div>
+        <div #project>
+        <app-projects></app-projects>
+      
+      </div>
+      <div #contact>
+        <app-contact-me></app-contact-me>
+      
+      </div>
+      <app-footer (scroll)="scrollTo('home')"></app-footer>
+    </div>
+      <!-- end content -->
+    </mat-drawer-content>
+  </mat-drawer-container>
+
+</div>

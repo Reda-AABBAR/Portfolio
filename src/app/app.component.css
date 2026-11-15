@@ -1,0 +1,60 @@
+.not-practicaler{
+    z-index: 2;
+    background-color: var(--background-color);
+}
+.content{
+    margin-top: 50px;
+    
+}
+.mobile{
+    display: none;
+}
+@media screen  and (max-width: 1100px) {
+    .mobile{
+        display: block;
+    }
+    .hide{
+        display: none;
+    }
+
+    .drawer{
+        width: 80% !important;
+        background-color: var(--background-color) !important;
+        color: var(--background-color) !important;
+        margin-top: 60px !important;
+    }
+
+    mat-list-item{
+        color: var(--background-color) !important;
+    }
+
+    button{
+        background-color: var(--background-color) !important;
+        color: var(--primary-color) !important;
+    }
+    button:hover{
+        background-color: var(--primary-color) !important;
+        color: var(--background-color) !important;
+    }
+
+    .hire-me{
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 50% !important;
+        transform: translate(-50%,-50%) !important;
+    }
+    .button-container{
+        width: 80% !important;
+        margin: 0 auto !important;
+    }
+    .button-container button{
+        width: 100% !important;
+        background-color: var(--primary-color) !important;
+        color: var(--background-color) !important;
+
+    }
+    .button-container button:hover{
+        background-color: var(--secondary-color) !important;
+        
+    }
+}

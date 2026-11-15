@@ -1,0 +1,11 @@
+<div class="text-container">
+    <p>My <b>Special Services</b> For your <br>
+        Business <b>Development</b>
+        </p>
+</div>
+<div class="skills-grid">
+    <div *ngFor="let skill of skills" data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease" data-aos-delay="50">
+        <app-service  [name]="skill.name" [icon]="skill.icon" [description]="skill.description">
+        </app-service>
+    </div>
+</div>

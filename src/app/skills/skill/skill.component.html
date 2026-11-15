@@ -1,0 +1,8 @@
+<div class="skill animation"
+    (mouseover)="hover(true)"
+    (mouseout)="hover(false)"
+    data-aos="fade-down" data-aos-duration="2000" data-aos-easing="ease"
+>
+    <div [ngClass]="{'hovered': ishover}" [innerHTML]="iconHtml" class="skill-icon"></div>
+    <p class="skill-name">{{name}}</p>
+</div>
