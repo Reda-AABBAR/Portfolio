@@ -1,110 +1,116 @@
 import { Component, HostListener } from '@angular/core';
-import {MatCardModule} from '@angular/material/card';
-import {MatButtonModule} from '@angular/material/button';
-import {MatInputModule} from '@angular/material/input';
+import { HttpClient } from '@angular/common/http';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
-import {MatGridListModule} from '@angular/material/grid-list';
+import { MatGridListModule } from '@angular/material/grid-list';
 import { CommonModule } from '@angular/common';
 import { Question } from './Question';
-import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar'
-import { QuestionService } from '../core/services/question/question.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-contact-me',
   standalone: true,
-  providers:[QuestionService],
-  imports: [MatCardModule,MatButtonModule,MatInputModule,MatFormFieldModule,
-    FormsModule,MatGridListModule, CommonModule,MatSnackBarModule
-  ],
+  imports: [MatCardModule, MatButtonModule, MatInputModule, MatFormFieldModule,
+    FormsModule, MatGridListModule, CommonModule, MatSnackBarModule],
   templateUrl: './contact-me.component.html',
   styleUrl: './contact-me.component.css'
 })
 export class ContactMeComponent {
-    interested : string = '';
-    question : Question = {
-      id: null,
-      name: '',
-      email: '',
-      date: null,
-      interestedIn: {
-        id: null,
-        name: ''
+  interested: string = '';
+  sending = false;
+  question: Question = {
+    id: null,
+    name: '',
+    email: '',
+    date: null,
+    interestedIn: { id: null, name: '' },
+    message: ''
+  };
+  width = 0;
+
+  private readonly web3formsUrl = 'https://api.web3forms.com/submit';
+  private readonly accessKey = 'c9eeab00-1ed4-473f-bb22-99fc7c94936e';
+
+  constructor(private matSnack: MatSnackBar, private http: HttpClient) {
+    this.width = window.innerWidth;
+  }
+
+  validateEmail(email: string) {
+    return String(email)
+      .toLowerCase()
+      .match(
+        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      );
+  }
+
+  onInterested(interestedin: string) {
+    this.interested = this.interested === interestedin ? '' : interestedin;
+  }
+
+  private notify(message: string, type: 'success' | 'danger') {
+    this.matSnack.open(message, '', {
+      duration: 3000,
+      panelClass: [`snack-${type}`]
+    });
+  }
+
+  onSendQuestion() {
+    if (this.sending) return;
+
+    this.question.interestedIn.name = this.interested;
+
+    if (!this.validateEmail(this.question.email)) {
+      return this.notify('Invalid email address. Please enter a valid email.', 'danger');
+    }
+    if (this.question.name.trim() === '') {
+      return this.notify('Invalid name. Please enter a valid name.', 'danger');
+    }
+    if (this.question.message.trim() === '') {
+      return this.notify('Message is empty. Please enter a valid message.', 'danger');
+    }
+    if (this.interested === '') {
+      return this.notify('Please select your area of interest.', 'danger');
+    }
+
+    this.sending = true;
+
+    this.http.post<{ success: boolean; message: string }>(this.web3formsUrl, {
+      access_key: this.accessKey,
+      subject: `Portfolio: new message from ${this.question.name}`,
+      from_name: this.question.name,
+      name: this.question.name,
+      email: this.question.email,
+      interested_in: this.interested,
+      message: this.question.message
+    }).subscribe({
+      next: (res) => {
+        this.sending = false;
+        if (res.success) {
+          this.notify('Message has been sent successfully!', 'success');
+          this.question.name = '';
+          this.question.email = '';
+          this.question.message = '';
+          this.interested = '';
+        } else {
+          this.notify(res.message || 'Something went wrong.', 'danger');
+        }
       },
-      message: ''
-    }
-    width=0;
-    /**
-     *
-     */
-    constructor(
-      private matSnack :MatSnackBar,
-      private questionService : QuestionService
-    ) {
-      this.width= window.innerWidth
-    }
-    validateEmail(email : string){
-      return String(email)
-        .toLowerCase()
-        .match(
-          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-        );
-    };
-
-
-    onInterested(interestedin : string){
-      if(this.interested === interestedin){
-        this.interested = '';
-        return;
+      error: () => {
+        this.sending = false;
+        this.notify('Something went wrong. Please try again.', 'danger');
       }
-      this.interested=interestedin;
-    }
+    });
+  }
 
-    onSendQuestion(){
-      this.question.interestedIn.name = this.interested;
-      console.log(this.question);
-      if (!this.validateEmail(this.question.email)) {
-        this.matSnack.open("Invalid email address. Please enter a valid email.",'',{
-          duration : 3000,
-          panelClass: ['snack-danger']
-        });
-        
-      }else if(this.question.name === ''){
-        this.matSnack.open("Invalid name. Please enter a valid name.",'',{
-          duration : 3000,
-          panelClass: ['snack-danger']
-        });
-      }else if(this.question.message === ''){
-        this.matSnack.open("Message is empty. Please enter a valid message.",'',{
-          duration : 3000,
-          panelClass: ['snack-danger']
-        });
-       }else if(this.interested === ''){
-        this.matSnack.open("Please select your area of interest.",'',{
-          duration : 3000,
-          panelClass: ['snack-danger']
-        });
-      }
-       else {
-        
-        this.questionService.addQestion(this.question).subscribe(
-          (data)=>{
-            this.matSnack.open("Message has been sent successfully!",'',{
-              duration : 3000,
-              panelClass: ['snack-success'] 
-            });
-          }
-        );
-      }
-      
-    }
-    goTo(url : string){
-      window.open(url);
-    }
+  goTo(url: string) {
+    window.open(url);
+  }
 
-    @HostListener('window:resize', ['$event'])
-    onResize(event: Event): void {
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event): void {
     this.width = (event.target as Window).innerWidth;
-    // console.log(`Screen width changed to: ${this.currentScreenWidth}px`);
   }
 }

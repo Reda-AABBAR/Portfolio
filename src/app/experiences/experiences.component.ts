@@ -21,7 +21,7 @@ export class ExperiencesComponent {
         {
           title: "JAVA Developer at M2M Group",
           description: "During my internship at M2M Group, I developed AI-powered solutions for MX-Payment, integrating advanced technologies like Spring AI and OpenAI to automate code generation and enhance transaction management systems.",
-          date: "February 2025 – July 2025",
+          date: "February 2025 – October 2025",
           image: "assets/Logo-M2M-Group.gif",
           entrepriseName:'M2M Group'
         },{

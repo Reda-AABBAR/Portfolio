@@ -94,7 +94,7 @@
                         <textarea  [(ngModel)]="question.message" name="message" class="no-resize" matInput placeholder="Write your message..."></textarea>
                         </mat-form-field>
         
-                        <button class="btn btn-submit" mat-flat-button >Send message</button>
+                        <button class="btn btn-submit" mat-flat-button [disabled]="sending">Send message</button>
                       </form>
                     </mat-card-content>
                 </mat-card>

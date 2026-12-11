@@ -14,6 +14,17 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
+## Deploy to Firebase Hosting
+
+The Firebase project is configured in `.firebaserc`. Build the production app and deploy it to Hosting with:
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+Firebase Hosting serves the Angular browser build from `dist/browser` and rewrites app routes to `index.html`.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
