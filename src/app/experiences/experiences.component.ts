@@ -12,6 +12,13 @@ import { ExperienceComponent } from './experience/experience.component';
 export class ExperiencesComponent {
       experiences = [
         {
+          title: "L2 Support Engineer at HPS – Payment Services",
+          description: "As an L2 Support Engineer at HPS, I handle technical incidents, integrate enhancements, and resolve critical defects across the PowerCARD application. I ensure application stability, compliance with international payment scheme specifications (Visa, Mastercard, American Express, UPI, etc.), and reliable production operations across multiple clients.",
+          date: "January 2026 – Present",
+          image: "assets/hps.png",
+          entrepriseName: "HPS – Hightech Payment Systems"
+        },
+        {
           title: "JAVA Developer at M2M Group",
           description: "During my internship at M2M Group, I developed AI-powered solutions for MX-Payment, integrating advanced technologies like Spring AI and OpenAI to automate code generation and enhance transaction management systems.",
           date: "February 2025 – July 2025",
