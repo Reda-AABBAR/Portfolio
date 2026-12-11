@@ -107,7 +107,7 @@ export class WelcomePageComponent implements AfterViewInit{
                     enable: true,
                     area: 800,
                 },
-                value: 100,
+                value: 90,
             },
             opacity: {
                 value: 0.5,
